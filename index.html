@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#090b12"><meta name="description" content="Estúdio gratuito para criar YouTube Shorts no celular."><title>Dark Studio AI</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar"><button class="brand" id="homeBtn"><span class="brand-mark">DS</span><span><b>DARK STUDIO</b><small>FREE CREATOR STUDIO</small></span></button><div class="top-actions"><span class="save-state" id="saveState">Salvo localmente</span><button class="icon-btn" id="installBtn" hidden aria-label="Instalar">↓</button><button class="icon-btn" id="menuBtn" aria-label="Menu">☰</button></div></header>
+  <main>
+    <section class="view active" id="dashboardView">
+      <div class="hero"><div class="eyebrow">SEU ESTÚDIO DE PRODUÇÃO</div><h1>Transforme ideias<br><span>em vídeos.</span></h1><p>Planeje, edite, anime e exporte Shorts diretamente do seu celular.</p><button class="primary" id="newProjectBtn">＋ Criar novo projeto</button></div>
+      <div class="section-heading"><div><small>WORKSPACE</small><h2>Seu espaço de trabalho</h2></div><span class="count" id="projectCount">0 projetos</span></div>
+      <div id="projectList" class="project-list"><div class="empty-state"><div class="empty-icon">▧</div><b>Nenhum projeto ainda</b><p>Crie seu primeiro vídeo para começar.</p></div></div>
+      <div class="feature-grid"><article><span>✎</span><b>Roteiros</b><small>Estruture sua história</small></article><article><span>▤</span><b>Storyboard</b><small>Organize cada cena</small></article><article><span>◉</span><b>Motion</b><small>Dê vida às imagens</small></article><article><span>⇧</span><b>Exportação</b><small>Renderize seu vídeo</small></article></div>
+    </section>
+    <section class="view" id="editorView">
+      <div class="editor-head"><button class="back-btn" id="backBtn">← Projetos</button><div class="editor-title"><small>PROJETO ATUAL</small><h2 id="editorProjectName">Novo projeto</h2></div><button class="secondary small" id="renameBtn">Renomear</button></div>
+      <nav class="tabs" aria-label="Ferramentas"><button class="tab active" data-tab="script">Roteiro</button><button class="tab" data-tab="scenes">Cenas</button><button class="tab" data-tab="assets">Mídia</button><button class="tab" data-tab="edit">Editor</button><button class="tab" data-tab="export">Exportar</button></nav>
+      <section class="panel active" id="tab-script">
+        <div class="panel-title"><div><small>01 / NARRATIVA</small><h3>Construa sua história</h3></div><span class="pill">Assistente local</span></div>
+        <label>Tema do vídeo<input id="topicInput" placeholder="Ex.: Como Doutor Destino se tornou um vilão"></label>
+        <div class="two-col"><label>Duração<select id="durationSelect"><option value="30">30 segundos</option><option value="45">45 segundos</option><option value="55" selected>55 segundos</option><option value="60">60 segundos</option></select></label><label>Estilo<select id="toneSelect"><option value="cinematic">Cinematográfico</option><option value="mystery">Mistério</option><option value="emotional">Emocional</option><option value="documentary">Documental</option></select></label></div>
+        <label>Roteiro<textarea id="scriptInput" rows="9" placeholder="Escreva ou cole seu roteiro aqui..."></textarea></label>
+        <div class="button-row"><button class="secondary" id="outlineBtn">Criar estrutura</button><button class="primary" id="scriptToScenesBtn">Dividir em cenas →</button></div><p class="hint">O assistente funciona sem API: usa modelos editáveis no próprio aplicativo. Para texto gerado por IA, você pode colar o resultado de um serviço externo gratuito.</p>
+      </section>
+      <section class="panel" id="tab-scenes">
+        <div class="panel-title"><div><small>02 / STORYBOARD</small><h3>Diretor de cenas</h3></div><button class="secondary small" id="addSceneBtn">＋ Cena</button></div>
+        <div id="sceneList" class="scene-list"></div><button class="secondary full" id="autoScenesBtn">↻ Recalcular duração das cenas</button>
+      </section>
+      <section class="panel" id="tab-assets">
+        <div class="panel-title"><div><small>03 / BIBLIOTECA</small><h3>Imagens e áudio</h3></div><span class="pill">Armazenamento local</span></div>
+        <div class="upload-grid"><label class="upload-card"><span>▧</span><b>Adicionar imagens</b><small>JPG, PNG, WebP</small><input id="imageUpload" type="file" accept="image/*" multiple></label><label class="upload-card"><span>♫</span><b>Adicionar narração</b><small>MP3, WAV, M4A, OGG</small><input id="audioUpload" type="file" accept="audio/*"></label></div>
+        <div class="asset-toolbar"><b>Arquivos do projeto</b><span id="assetCount">0 arquivos</span></div><div id="assetList" class="asset-list"><div class="empty-state compact">Seus arquivos aparecerão aqui.</div></div>
+        <p class="hint">As imagens são associadas às cenas pela ordem de envio. Você também pode escolher uma imagem diferente em cada cena.</p>
+      </section>
+      <section class="panel" id="tab-edit">
+        <div class="panel-title"><div><small>04 / PÓS-PRODUÇÃO</small><h3>Editor de vídeo</h3></div><span class="pill">9:16 vertical</span></div>
+        <div class="preview-wrap"><canvas id="previewCanvas" width="360" height="640"></canvas><div class="preview-overlay" id="previewOverlay">Adicione imagens às cenas<br>para visualizar seu vídeo</div></div>
+        <div class="preview-controls"><button class="secondary" id="prevSceneBtn">‹</button><span id="previewSceneLabel">Cena 1 de 1</span><button class="secondary" id="nextSceneBtn">›</button><button class="primary" id="playPreviewBtn">▶ Prévia</button></div>
+        <div class="editor-options"><label>Movimento<select id="motionSelect"><option value="pendulum">Pêndulo suave</option><option value="zoom">Zoom lento</option><option value="circular">Desaceleração circular</option><option value="none">Sem movimento</option></select></label><label>Transição<select id="transitionSelect"><option value="fade">Desvanecer</option><option value="cut">Corte seco</option><option value="slide">Deslizar</option></select></label><label>Legendas<select id="captionStyle"><option value="bold">Impacto (negrito)</option><option value="minimal">Minimalista</option><option value="box">Tarja</option></select></label><label>Fonte da legenda<select id="captionPosition"><option value="bottom">Inferior</option><option value="middle">Centralizada</option><option value="top">Superior</option></select></label></div>
+        <label>Texto da legenda da cena atual<textarea id="sceneCaption" rows="2" placeholder="Legenda exibida nesta cena"></textarea></label>
+        <div class="timeline-head"><b>Linha do tempo</b><span id="timelineDuration">00:00</span></div><div id="timeline" class="timeline"></div>
+        <div class="button-row"><button class="secondary" id="saveCaptionBtn">Salvar legenda</button><button class="secondary" id="previewAllBtn">▶ Prévia completa</button></div>
+      </section>
+      <section class="panel" id="tab-export">
+        <div class="panel-title"><div><small>05 / ENTREGA</small><h3>Renderizar vídeo</h3></div><span class="pill">MP4 / 1080 × 1920</span></div>
+        <div class="export-summary"><div><small>FORMATO</small><b>Vertical 9:16</b></div><div><small>DURAÇÃO ESTIMADA</small><b id="exportDuration">00:55</b></div><div><small>CENAS</small><b id="exportScenes">0</b></div></div>
+        <label>Qualidade<select id="qualitySelect"><option value="720">720 × 1280 — mais leve</option><option value="1080" selected>1080 × 1920 — alta</option></select></label>
+        <label>FPS<select id="fpsSelect"><option value="24">24 FPS</option><option value="30" selected>30 FPS</option></select></label>
+        <div class="render-warning"><b>⚠ Renderização pesada</b><p>O vídeo é composto no navegador. Mantenha esta aba aberta e evite bloquear a tela. Em celulares com pouca memória, escolha 720p e 24 FPS. A conversão final para MP4 usa FFmpeg.wasm e pode demorar.</p></div>
+        <div class="render-progress" id="renderProgress" hidden><div class="progress-track"><div id="progressBar"></div></div><span id="progressText">Preparando...</span></div>
+        <button class="primary full" id="renderBtn">⬇ Renderizar e baixar MP4</button><button class="secondary full" id="downloadProjectBtn">Baixar backup do projeto</button>
+        <p class="hint">A exportação utiliza recursos do próprio aparelho. Se o navegador não oferecer codificação compatível, o app poderá disponibilizar um arquivo WebM como alternativa. Nenhum serviço pago é necessário.</p>
+      </section>
+    </section>
+  </main>
+  <footer><span> DARK STUDIO AI <i>•</i> FREE EDITION</span><span>Feito para criar.</span></footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body></html>
